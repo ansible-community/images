@@ -1,16 +1,30 @@
-# Ansible Community Exectuion Environment Images
+# Ansible Community Execution Environment Images
 
-Container image definitions meant for [Execution Environments](https://www.ansible.com/blog/whats-new-in-ansible-automation-platform-2-automation-execution-environments).
+This repository contains execution environment container image definitions and supporting tooling maintained by the Ansible community.
+
+## Execution environments
+
+The [`execution-environments/`](execution-environments/) directory contains definitions for the community Ansible execution environments (EEs), built with [ansible-builder](https://github.com/ansible/ansible-builder/).
+
+The repository currently provides [`community-ee-minimal`](https://github.com/orgs/ansible-community/packages/container/package/community-ee-minimal) and [`community-ee-base`](https://github.com/orgs/ansible-community/packages/container/package/community-ee-base). See [`docs/execution-environments/usage.md`](docs/execution-environments/usage.md) for image contents, build and usage instructions, and SBOM verification. See [`docs/execution-environments/`](docs/execution-environments/) for maintenance, release, and announcement documentation.
+
+Released images are published to GHCR with SPDX SBOM attestations.
 
 > [!WARNING]
-> Execution environment images provided by this repository are tailored for development, testing and CI purposes.
+> Execution environment images provided by this repository are tailored for development, testing, and CI purposes.
 > **They are maintained by the community and are not supported by Red Hat**: they can and will break or run out of maintenance.
 > Do not use these images for production!
 
-You are encouraged to use (or fork) the examples provided here in order to learn how to build and customize your own Execution Environment tailored to your needs.
+You are encouraged to use (or fork) these definitions to build and customize your own execution environment.
+
+## `ansible-test` images
+
+The `ansible-test` images have moved to [ansible-community/ansible-test-images](https://github.com/ansible-community/ansible-test-images). This repository keeps only a [redirect notice](ansible-test/README.md) for them.
 
 ## Contributing
 
-Issues and pull requests to update or add new images (regardless of operating system or distribution) are welcome!
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidance.
 
-Images should ideally be very similar in order to provide a consistent testing experience so please have a look at the existing images before submitting a new one.
+## Maintaining
+
+We welcome new maintainers for these EEs. See [`maintenance.md](docs/execution-environments/maintenance.md) for details.
