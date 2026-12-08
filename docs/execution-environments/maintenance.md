@@ -2,7 +2,7 @@
 
 This document covers the repository maintenance and test workflow for the execution
 environments. For instructions on building and using the images, see the
-[Using Community EE images](usage.md). For an overview of all execution environment
+[Using Community EE images](usage.md). For an overview of all Community EE image 
 documentation, see the [documentation index](README.md).
 
 ## Prerequisites
@@ -12,6 +12,7 @@ Maintaining the EE images requires the following python packages in your local e
 * uv
 * ruff
 * podman or docker
+* ansible-navigator
 
 
 ## Generating locked Python dependencies
