@@ -1,9 +1,18 @@
-# Maintaining Ansible Community Execution Environment Images
+# Maintaining Ansible Community execution environment images
 
 This document covers the repository maintenance and test workflow for the execution
 environments. For instructions on building and using the images, see the
-[usage documentation](usage.md). For an overview of all execution environment
+[Using Community EE images](usage.md). For an overview of all execution environment
 documentation, see the [documentation index](README.md).
+
+## Prerequisites
+
+Maintaining the EE images requires the following python packages in your local environment:
+
+* uv
+* ruff
+* podman or docker
+
 
 ## Generating locked Python dependencies
 

@@ -1,6 +1,25 @@
-# Building and Using the Community Execution Environment Images
+# Using the Community execution environment images
 
-This page covers the available images, how to build and use them, and how to verify released image SBOMs. For maintainer and release documentation, see the [execution environment documentation index](README.md).
+This page covers the available images, how to verify released image SBOMs, and how to use these images. 
+For maintainer and release documentation, see the [execution environment documentation index](README.md).
+
+## About Execution Environments
+
+Execution environments (EEs) are container images that provide the environment for running your Ansible commands and playbooks.
+You can build a custom EE that includes the Ansible collections, packages, and dependencies you need to run Ansible modules and playbooks.
+
+You can use EEs with [AWX](https://github.com/ansible/awx) and [ansible-navigator](https://github.com/ansible/ansible-navigator).
+
+**Note** For Red Hat Ansible Automation Platform, use or customize the Red Hat EEs only.
+
+You can build EEs with [ansible-builder](https://github.com/ansible/ansible-builder/) using [Docker or Podman](https://docs.ansible.com/projects/builder/en/latest/usage/#container-runtime) and the [execution environment definitions](https://docs.ansible.com/projects/builder/en/latest/definition/) provided by this repository.
+
+> [!WARNING]
+> Execution environment images provided by this repository are tailored for development, testing, and CI purposes.
+> **They are maintained by the community and are not supported by Red Hat**: they can and will break or run out of maintenance.
+> Do not use these images for production!
+
+You are encouraged to fork the examples provided here to learn how to build and customize your own execution environment.
 
 ## Available images
 
@@ -9,25 +28,32 @@ This page covers the available images, how to build and use them, and how to ver
 | [`community-ee-minimal`](https://github.com/orgs/ansible-community/packages/container/package/community-ee-minimal) | `ansible-core` with no collections |
 | [`community-ee-base`](https://github.com/orgs/ansible-community/packages/container/package/community-ee-base) | `ansible-core` with the `ansible.posix`, `ansible.utils`, and `ansible.windows` collections |
 
-## About Execution Environments
+## Accessing Community EE images
 
-Execution environments (EEs) are container images that provide the environment for running your Ansible commands and playbooks.
-They include the Ansible collections, packages, and dependencies needed to run Ansible modules and playbooks.
+You can download the community-provided execution environment images from the links in the above table.
+After you download, use the following steps to verify the SBOMs.
 
-They can be used by [AWX](https://github.com/ansible/awx), [Automation Controller](https://docs.ansible.com/automation-controller/latest/html/administration/index.html) (previously known as Tower), and [ansible-navigator](https://github.com/ansible/ansible-navigator).
+### Verifying released image SBOMs
 
-You can build them with [ansible-builder](https://github.com/ansible/ansible-builder/) using [Docker or Podman](https://docs.ansible.com/projects/builder/en/latest/usage/#container-runtime) and the [execution environment definitions](https://docs.ansible.com/projects/builder/en/latest/definition/) provided by this repository.
+Released images include SPDX JSON SBOM attestations. Use `gh attestation verify`
+with the immutable digest of the image you want to verify. The example below
+requires `skopeo` and the GitHub CLI (`gh`):
 
-> [!WARNING]
-> Execution environment images provided by this repository are tailored for development, testing, and CI purposes.
-> **They are maintained by the community and are not supported by Red Hat**: they can and will break or run out of maintenance.
-> Do not use these images for production!
+```bash
+IMAGE_DIGEST="$(skopeo inspect --format '{{.Digest}}' \
+    docker://ghcr.io/ansible-community/community-ee-base:latest)"
+gh attestation verify \
+    "oci://ghcr.io/ansible-community/community-ee-base@${IMAGE_DIGEST}" \
+    --repo ansible-community/images \
+    --predicate-type https://spdx.dev/Document/v2.3
+```
 
-You are encouraged to use (or fork) the examples provided here to learn how to build and customize your own execution environment.
+## Building EE images from this repository
 
-## Building and using images from this repository
+You can optionally build your own EE images based on the build files in this repository.
 
-The following example assumes a Fedora-based system. Adjust the package installation for your platform.
+The following example shows how to build your own images based on the build files in this repository. 
+The example assumes a Fedora-based system. Adjust the package installation for your platform.
 
 From the repository root:
 
@@ -44,20 +70,7 @@ ansible-navigator -v --mode stdout --pull-policy never \
     run tests.yml
 ```
 
-## Verifying released image SBOMs
 
-Released images include SPDX JSON SBOM attestations. Use `gh attestation verify`
-with the immutable digest of the image you want to verify. The example below
-requires `skopeo` and the GitHub CLI (`gh`):
-
-```bash
-IMAGE_DIGEST="$(skopeo inspect --format '{{.Digest}}' \
-    docker://ghcr.io/ansible-community/community-ee-base:latest)"
-gh attestation verify \
-    "oci://ghcr.io/ansible-community/community-ee-base@${IMAGE_DIGEST}" \
-    --repo ansible-community/images \
-    --predicate-type https://spdx.dev/Document/v2.3
-```
 
 ## Related documentation
 

@@ -2,7 +2,7 @@
 
 This directory contains user and maintainer documentation for the community execution environment images.
 
-- [Building and using the images](usage.md)
+- [Using community EE images](usage.md)
 - [Maintaining the images](maintenance.md)
 - [Release process](release-process.md)
 - [Release announcements](announcement.md)
