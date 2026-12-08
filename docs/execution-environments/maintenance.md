@@ -79,8 +79,8 @@ reference. For example, to reuse the tag produced by the test suite:
 
 ```bash
 CONTAINER_RUNTIME=docker uv run --group test pytest -v \
-  --ee-name community-ee-base \
-  --image-ref localhost/community-ee-base:pytest
+  --ee-name=community-ee-base \
+  --image-ref=localhost/community-ee-base:pytest
 ```
 
 ## Running the smoke tests
