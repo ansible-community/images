@@ -46,7 +46,7 @@ Before starting a release:
 ## Prepare the execution environments
 
 Update the files that define the images. Use the [execution environment maintenance
-guide](./README.md) for dependency locking, builds, and tests.
+guide](maintenance.md) for dependency locking, builds, and tests.
 
 For a release that only updates `ansible-core`, update the two
 `requirements-explicit.in` files. Change the other image inputs only when the image
@@ -60,7 +60,7 @@ The main inputs are:
 - `requirements-constraints.in` adds version constraints without adding packages.
 
 After changing these inputs, regenerate the derived Python requirement files using
-[Generating locked Python dependencies](./README.md#generating-locked-python-dependencies),
+[Generating locked Python dependencies](maintenance.md#generating-locked-python-dependencies),
 then run the build and test commands in the maintenance guide. Open a pull request,
 add the Release Management team as reviewers, and wait for the pull request to merge
 before creating the GitHub Release.
@@ -99,7 +99,7 @@ After publishing the release:
 - Check the [community-ee-base package](https://github.com/orgs/ansible-community/packages/container/package/community-ee-base) and [community-ee-minimal package](https://github.com/orgs/ansible-community/packages/container/package/community-ee-minimal) in GHCR.
 - Confirm that both the release tag and `latest` point to the published images.
 - Confirm that each image has a verifiable SPDX JSON SBOM attestation. See
-  [Verifying released image SBOMs](../../execution-environments/README.md#verifying-released-image-sboms)
+  [Verifying released image SBOMs](usage.md#verifying-released-image-sboms)
   for the `gh attestation verify` command.
 - Verify the image digests in the generated workflow summary against the packages
   in GHCR.
