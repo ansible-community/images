@@ -37,4 +37,4 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidance.
 
 ## Maintaining
 
-We welcome new maintainers for these EEs. See [`maintenance.md](docs/execution-environments/maintenance.md) for details.
+We welcome new maintainers for these EEs. See [`maintenance.md`](docs/execution-environments/maintenance.md) for details.
